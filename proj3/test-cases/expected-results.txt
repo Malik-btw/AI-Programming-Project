@@ -1,0 +1,27 @@
+Knowledge Base is kb1.txt:
+
+check_true_false wumpus_rules.txt kb1.txt statement-defi-true-1.txt
+-> definitely true
+
+check_true_false wumpus_rules.txt kb1.txt statement-defi-true-2.txt
+-> definitely true
+
+check_true_false wumpus_rules.txt kb1.txt statement-defi-false-1.txt
+-> definitely false
+
+check_true_false wumpus_rules.txt kb1.txt statement-defi-false-2.txt
+-> definitely false
+
+check_true_false wumpus_rules.txt kb1.txt statement-possibly-true-false-1.txt
+-> possibly true, possible false
+
+check_true_false wumpus_rules.txt kb1.txt statement-possibly-true-false-2.txt
+-> possibly true, possible false
+
+Knowledge Base is kb2.txt:
+
+check_true_false wumpus_rules.txt kb1.txt statement-both-true-false-1.txt
+-> both true and false
+
+check_true_false wumpus_rules.txt kb1.txt statement-both-true-false-2.txt
+-> both true and false
