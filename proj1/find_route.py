@@ -33,14 +33,14 @@ def load_map(filename):
 
 def uniform_cost_search(graph, origin, destination):
     if origin == destination:
-        return 0, []
+        return 0, [(origin, destination, 0)]
 
     priority_queue = []
     tie_breaker = count()
 
     # Each queue entry contains:
     # total distance, tie-breaker, current city,
-    # cities visited in this route, and road steps
+    # cities visited in this route
     heapq.heappush(
         priority_queue,
         (0, next(tie_breaker), origin, [origin], [])
