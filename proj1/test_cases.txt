@@ -1,0 +1,83 @@
+PROJECT 1 TEST CASES
+
+INPUT1.TXT TESTS
+
+Test 1
+Command: python3 find_route.py input1.txt Bremen Frankfurt
+Expected output:
+distance: 455 km
+route:
+Bremen to Dortmund, 234 km
+Dortmund to Frankfurt, 221 km
+
+Test 2
+Command: python3 find_route.py input1.txt Frankfurt London
+Expected output:
+distance: infinity
+route:
+none
+
+Test 3
+Command: python3 find_route.py input1.txt Bremen Bremen
+Expected output:
+distance: 0 km
+route:
+Bremen to Bremen, 0 km
+
+Test 4
+Command: python3 find_route.py input1.txt Luebeck Berlin
+Expected output:
+distance: 354 km
+route:
+Luebeck to Hamburg, 63 km
+Hamburg to Berlin, 291 km
+
+Test 5
+Command: python3 find_route.py input1.txt Munich Saarbruecken
+Expected output:
+distance: 429 km
+route:
+Munich to Stuttgart, 215 km
+Stuttgart to Karlsruhe, 71 km
+Karlsruhe to Saarbruecken, 143 km
+
+
+CUSTOM_MAP.TXT TESTS
+
+Test 6
+Command: python3 find_route.py custom_map.txt Riverside Irvine
+Expected output:
+distance: 52 km
+route:
+Riverside to Corona, 15 km
+Corona to Anaheim, 25 km
+Anaheim to Irvine, 12 km
+
+Test 7
+Command: python3 find_route.py custom_map.txt Riverside SanDiego
+Expected output:
+distance: infinity
+route:
+none
+
+Test 8
+Command: python3 find_route.py custom_map.txt Anaheim Riverside
+Expected output:
+distance: 40 km
+route:
+Anaheim to Corona, 25 km
+Corona to Riverside, 15 km
+
+Test 9
+Command: python3 find_route.py custom_map.txt Riverside Riverside
+Expected output:
+distance: 0 km
+route:
+Riverside to Riverside, 0 km
+
+Test 10
+Command: python3 find_route.py custom_map.txt SanDiego ChulaVista
+Expected output:
+distance: 10 km
+route:
+SanDiego to ChulaVista, 10 km

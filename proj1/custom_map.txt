@@ -1,0 +1,8 @@
+Riverside Corona 15
+Corona Anaheim 25
+Riverside SanBernardino 20
+SanBernardino Ontario 18
+Ontario Anaheim 30
+Anaheim Irvine 12
+SanDiego ChulaVista 10
+END OF INPUT
