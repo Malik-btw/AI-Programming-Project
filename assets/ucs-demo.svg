@@ -3,8 +3,8 @@
   <desc id="ucs-desc">Animated step-by-step walkthrough of Uniform-Cost Search using heapq on proj1/custom_map.txt from Riverside to Irvine. Pops Riverside (0), Corona (15), SanBernardino (20), Ontario (38), Anaheim (40), and Irvine (52) to find the optimal 52 km route Riverside to Corona to Anaheim to Irvine, while SanDiego and ChulaVista sit in a disconnected component.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#181825"/>
-      <stop offset="100%" stop-color="#1e1e2e"/>
+      <stop offset="0%" stop-color="#12181b"/>
+      <stop offset="100%" stop-color="#0e1316"/>
     </linearGradient>
     <filter id="opt-glow" x="-30%" y="-40%" width="160%" height="180%">
       <feGaussianBlur stdDeviation="2.5" result="b"/>
@@ -17,26 +17,26 @@
   <style>
     .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
-    .edge-base { stroke: #45475a; stroke-width: 2; stroke-linecap: round; fill: none; }
-    .edge-opt { stroke: #a6e3a1; stroke-width: 3; stroke-linecap: round; fill: none; }
-    .edge-detour { stroke: #fab387; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; fill: none; opacity: 0.72; }
-    .edge-disc { stroke: #585b70; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; fill: none; opacity: 0.7; }
-    .node-box { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-    .node-opt { fill: #1b2b27; stroke: #a6e3a1; stroke-width: 1.8; }
-    .node-exp { fill: #1c2438; stroke: #89b4fa; stroke-width: 1.4; }
-    .node-detour { fill: #282328; stroke: #fab387; stroke-width: 1.3; }
-    .node-disc { fill: #1d1e2b; stroke: #585b70; stroke-width: 1.2; stroke-dasharray: 3 2; }
-    .node-txt { fill: #cdd6f4; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
-    .node-txt-opt { fill: #a6e3a1; }
-    .node-txt-disc { fill: #7f849c; font-size: 10.5px; }
-    .w-pill { fill: #14141f; stroke: #45475a; stroke-width: 1; }
-    .w-txt { fill: #a6adc8; font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
-    .step-row { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-    .step-row-goal { fill: #1a2b26; stroke: #a6e3a1; stroke-width: 1.4; }
-    .step-head { fill: #cdd6f4; font-size: 9.8px; font-weight: 700; }
-    .step-sub { fill: #9399b2; font-size: 9.1px; }
-    .step-goal-head { fill: #a6e3a1; }
-    .step-goal-sub { fill: #b5e8b0; }
+    .edge-base { stroke: #2f3e45; stroke-width: 2; stroke-linecap: round; fill: none; }
+    .edge-opt { stroke: #6ee7b7; stroke-width: 3; stroke-linecap: round; fill: none; }
+    .edge-detour { stroke: #e08e55; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; fill: none; opacity: 0.72; }
+    .edge-disc { stroke: #41535c; stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; fill: none; opacity: 0.7; }
+    .node-box { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+    .node-opt { fill: #1b2b27; stroke: #6ee7b7; stroke-width: 1.8; }
+    .node-exp { fill: #121c20; stroke: #52d1a0; stroke-width: 1.4; }
+    .node-detour { fill: #1f1919; stroke: #e08e55; stroke-width: 1.3; }
+    .node-disc { fill: #0f1518; stroke: #41535c; stroke-width: 1.2; stroke-dasharray: 3 2; }
+    .node-txt { fill: #e8eee9; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+    .node-txt-opt { fill: #6ee7b7; }
+    .node-txt-disc { fill: #7a8f94; font-size: 10.5px; }
+    .w-pill { fill: #0b1012; stroke: #2f3e45; stroke-width: 1; }
+    .w-txt { fill: #9bb0a8; font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+    .step-row { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+    .step-row-goal { fill: #1a2b26; stroke: #6ee7b7; stroke-width: 1.4; }
+    .step-head { fill: #e8eee9; font-size: 9.8px; font-weight: 700; }
+    .step-sub { fill: #8aa09f; font-size: 9.1px; }
+    .step-goal-head { fill: #6ee7b7; }
+    .step-goal-sub { fill: #8de8c2; }
     .anim-e-rc { animation: eRC 14s ease-in-out infinite; }
     .anim-e-rs { animation: eRS 14s ease-in-out infinite; }
     .anim-e-ca { animation: eCA 14s ease-in-out infinite; }
@@ -58,110 +58,110 @@
     .anim-opt-note { animation: optNote 14s ease-in-out infinite; }
 
     @keyframes eRC {
-      0%, 9% { stroke: #89b4fa; stroke-width: 2.6; }
-      10%, 55% { stroke: #89b4fa; stroke-width: 2.2; opacity: 0.9; }
-      56%, 96% { stroke: #a6e3a1; stroke-width: 3.2; opacity: 1; }
-      97%, 100% { stroke: #45475a; stroke-width: 2; }
+      0%, 9% { stroke: #52d1a0; stroke-width: 2.6; }
+      10%, 55% { stroke: #52d1a0; stroke-width: 2.2; opacity: 0.9; }
+      56%, 96% { stroke: #6ee7b7; stroke-width: 3.2; opacity: 1; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 2; }
     }
     @keyframes eRS {
-      0%, 9% { stroke: #89b4fa; stroke-width: 2.4; }
-      10%, 31% { stroke: #89b4fa; stroke-width: 2; opacity: 0.85; }
-      32%, 55% { stroke: #585b70; stroke-width: 2; opacity: 0.72; }
-      56%, 96% { stroke: #45475a; stroke-width: 1.8; opacity: 0.65; }
-      97%, 100% { stroke: #45475a; stroke-width: 1.8; opacity: 0.65; }
+      0%, 9% { stroke: #52d1a0; stroke-width: 2.4; }
+      10%, 31% { stroke: #52d1a0; stroke-width: 2; opacity: 0.85; }
+      32%, 55% { stroke: #41535c; stroke-width: 2; opacity: 0.72; }
+      56%, 96% { stroke: #2f3e45; stroke-width: 1.8; opacity: 0.65; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 1.8; opacity: 0.65; }
     }
     @keyframes eCA {
-      0%, 9% { stroke: #45475a; stroke-width: 2; }
-      10%, 20% { stroke: #89b4fa; stroke-width: 2.6; }
-      21%, 55% { stroke: #89b4fa; stroke-width: 2.2; opacity: 0.9; }
-      56%, 96% { stroke: #a6e3a1; stroke-width: 3.2; opacity: 1; }
-      97%, 100% { stroke: #45475a; stroke-width: 2; }
+      0%, 9% { stroke: #2f3e45; stroke-width: 2; }
+      10%, 20% { stroke: #52d1a0; stroke-width: 2.6; }
+      21%, 55% { stroke: #52d1a0; stroke-width: 2.2; opacity: 0.9; }
+      56%, 96% { stroke: #6ee7b7; stroke-width: 3.2; opacity: 1; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 2; }
     }
     @keyframes eSO {
-      0%, 20% { stroke: #45475a; stroke-width: 2; }
-      21%, 31% { stroke: #89b4fa; stroke-width: 2.4; }
-      32%, 55% { stroke: #585b70; stroke-width: 2; opacity: 0.72; }
-      56%, 96% { stroke: #45475a; stroke-width: 1.8; opacity: 0.65; }
-      97%, 100% { stroke: #45475a; stroke-width: 1.8; opacity: 0.65; }
+      0%, 20% { stroke: #2f3e45; stroke-width: 2; }
+      21%, 31% { stroke: #52d1a0; stroke-width: 2.4; }
+      32%, 55% { stroke: #41535c; stroke-width: 2; opacity: 0.72; }
+      56%, 96% { stroke: #2f3e45; stroke-width: 1.8; opacity: 0.65; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 1.8; opacity: 0.65; }
     }
     @keyframes eOA {
-      0%, 31% { stroke: #45475a; stroke-width: 2; opacity: 0.45; }
-      32%, 43% { stroke: #fab387; stroke-width: 2.6; opacity: 1; }
-      44%, 96% { stroke: #fab387; stroke-width: 2; opacity: 0.65; }
-      97%, 100% { stroke: #45475a; stroke-width: 2; opacity: 0.45; }
+      0%, 31% { stroke: #2f3e45; stroke-width: 2; opacity: 0.45; }
+      32%, 43% { stroke: #e08e55; stroke-width: 2.6; opacity: 1; }
+      44%, 96% { stroke: #e08e55; stroke-width: 2; opacity: 0.65; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 2; opacity: 0.45; }
     }
     @keyframes eAI {
-      0%, 43% { stroke: #45475a; stroke-width: 2; }
-      44%, 55% { stroke: #89b4fa; stroke-width: 2.6; }
-      56%, 96% { stroke: #a6e3a1; stroke-width: 3.2; opacity: 1; }
-      97%, 100% { stroke: #45475a; stroke-width: 2; }
+      0%, 43% { stroke: #2f3e45; stroke-width: 2; }
+      44%, 55% { stroke: #52d1a0; stroke-width: 2.6; }
+      56%, 96% { stroke: #6ee7b7; stroke-width: 3.2; opacity: 1; }
+      97%, 100% { stroke: #2f3e45; stroke-width: 2; }
     }
 
     @keyframes nRiv {
-      0%, 9% { fill: #1c2842; stroke: #89b4fa; stroke-width: 2.2; }
-      10%, 55% { fill: #1c2438; stroke: #89b4fa; stroke-width: 1.6; }
-      56%, 96% { fill: #1b2b27; stroke: #a6e3a1; stroke-width: 2; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 9% { fill: #132024; stroke: #52d1a0; stroke-width: 2.2; }
+      10%, 55% { fill: #121c20; stroke: #52d1a0; stroke-width: 1.6; }
+      56%, 96% { fill: #1b2b27; stroke: #6ee7b7; stroke-width: 2; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
     @keyframes nCor {
-      0%, 9% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-      10%, 20% { fill: #1c2842; stroke: #89b4fa; stroke-width: 2.2; }
-      21%, 55% { fill: #1c2438; stroke: #89b4fa; stroke-width: 1.6; }
-      56%, 96% { fill: #1b2b27; stroke: #a6e3a1; stroke-width: 2; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 9% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+      10%, 20% { fill: #132024; stroke: #52d1a0; stroke-width: 2.2; }
+      21%, 55% { fill: #121c20; stroke: #52d1a0; stroke-width: 1.6; }
+      56%, 96% { fill: #1b2b27; stroke: #6ee7b7; stroke-width: 2; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
     @keyframes nSB {
-      0%, 20% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-      21%, 31% { fill: #1c2842; stroke: #89b4fa; stroke-width: 2.2; }
-      32%, 96% { fill: #1c2438; stroke: #89b4fa; stroke-width: 1.4; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 20% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+      21%, 31% { fill: #132024; stroke: #52d1a0; stroke-width: 2.2; }
+      32%, 96% { fill: #121c20; stroke: #52d1a0; stroke-width: 1.4; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
     @keyframes nOnt {
-      0%, 31% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-      32%, 43% { fill: #2e241f; stroke: #fab387; stroke-width: 2.2; }
-      44%, 96% { fill: #282328; stroke: #fab387; stroke-width: 1.3; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 31% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+      32%, 43% { fill: #211b15; stroke: #e08e55; stroke-width: 2.2; }
+      44%, 96% { fill: #1f1919; stroke: #e08e55; stroke-width: 1.3; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
     @keyframes nAna {
-      0%, 43% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-      44%, 55% { fill: #1c2842; stroke: #89b4fa; stroke-width: 2.2; }
-      56%, 96% { fill: #1b2b27; stroke: #a6e3a1; stroke-width: 2; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 43% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+      44%, 55% { fill: #132024; stroke: #52d1a0; stroke-width: 2.2; }
+      56%, 96% { fill: #1b2b27; stroke: #6ee7b7; stroke-width: 2; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
     @keyframes nIrv {
-      0%, 55% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
-      56%, 96% { fill: #1a3029; stroke: #a6e3a1; stroke-width: 2.4; }
-      97%, 100% { fill: #252638; stroke: #585b70; stroke-width: 1.4; }
+      0%, 55% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
+      56%, 96% { fill: #1a3029; stroke: #6ee7b7; stroke-width: 2.4; }
+      97%, 100% { fill: #161f23; stroke: #41535c; stroke-width: 1.4; }
     }
 
     @keyframes r1 {
-      0%, 9% { fill: #1f2d47; stroke: #89b4fa; stroke-width: 1.6; }
-      10%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 9% { fill: #152429; stroke: #52d1a0; stroke-width: 1.6; }
+      10%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes r2 {
-      0%, 9% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-      10%, 20% { fill: #1f2d47; stroke: #89b4fa; stroke-width: 1.6; }
-      21%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 9% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+      10%, 20% { fill: #152429; stroke: #52d1a0; stroke-width: 1.6; }
+      21%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes r3 {
-      0%, 20% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-      21%, 31% { fill: #1f2d47; stroke: #89b4fa; stroke-width: 1.6; }
-      32%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 20% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+      21%, 31% { fill: #152429; stroke: #52d1a0; stroke-width: 1.6; }
+      32%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes r4 {
-      0%, 31% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-      32%, 43% { fill: #2f241f; stroke: #fab387; stroke-width: 1.6; }
-      44%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 31% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+      32%, 43% { fill: #221c16; stroke: #e08e55; stroke-width: 1.6; }
+      44%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes r5 {
-      0%, 43% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-      44%, 55% { fill: #1f2d47; stroke: #89b4fa; stroke-width: 1.6; }
-      56%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 43% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+      44%, 55% { fill: #152429; stroke: #52d1a0; stroke-width: 1.6; }
+      56%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes r6 {
-      0%, 55% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
-      56%, 96% { fill: #1a2d27; stroke: #a6e3a1; stroke-width: 1.8; }
-      97%, 100% { fill: #1e1f2f; stroke: #313244; stroke-width: 1; }
+      0%, 55% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
+      56%, 96% { fill: #1a2d27; stroke: #6ee7b7; stroke-width: 1.8; }
+      97%, 100% { fill: #10171a; stroke: #212c31; stroke-width: 1; }
     }
     @keyframes optNote {
       0%, 55% { opacity: 0.28; }
@@ -182,15 +182,15 @@
     }
   </style>
 
-  <rect x="1" y="1" width="862" height="328" rx="14" fill="url(#bg)" stroke="#313244" stroke-width="1.5"/>
-  <line x1="1" y1="42" x2="863" y2="42" stroke="#313244" stroke-width="1"/>
-  <text class="sans" x="20" y="26" fill="#cdd6f4" font-size="13.5" font-weight="700">Uniform-Cost Search Walkthrough</text>
-  <text class="mono" x="266" y="26" fill="#89b4fa" font-size="11.5">proj1/custom_map.txt</text>
-  <text class="mono" x="844" y="26" fill="#a6e3a1" font-size="11.5" font-weight="600" text-anchor="end">Riverside -&gt; Irvine | Optimal: 52 km</text>
+  <rect x="1" y="1" width="862" height="328" rx="14" fill="url(#bg)" stroke="#212c31" stroke-width="1.5"/>
+  <line x1="1" y1="42" x2="863" y2="42" stroke="#212c31" stroke-width="1"/>
+  <text class="sans" x="20" y="26" fill="#e8eee9" font-size="13.5" font-weight="700">Uniform-Cost Search Walkthrough</text>
+  <text class="mono" x="266" y="26" fill="#52d1a0" font-size="11.5">proj1/custom_map.txt</text>
+  <text class="mono" x="844" y="26" fill="#6ee7b7" font-size="11.5" font-weight="600" text-anchor="end">Riverside -&gt; Irvine | Optimal: 52 km</text>
 
   <!-- Left Graph Panel -->
-  <rect x="14" y="54" width="528" height="236" rx="10" fill="#14141f" stroke="#313244" stroke-width="1"/>
-  <text class="mono" x="28" y="73" fill="#89b4fa" font-size="10.2" font-weight="700" letter-spacing="0.8">GRAPH TOPOLOGY (UNDIRECTED WEIGHTS, KM)</text>
+  <rect x="14" y="54" width="528" height="236" rx="10" fill="#0b1012" stroke="#212c31" stroke-width="1"/>
+  <text class="mono" x="28" y="73" fill="#52d1a0" font-size="10.2" font-weight="700" letter-spacing="0.8">GRAPH TOPOLOGY (UNDIRECTED WEIGHTS, KM)</text>
 
   <!-- Edges -->
   <line class="edge-base anim-e-rs" x1="66" y1="170" x2="184" y2="236"/>
@@ -222,7 +222,7 @@
   <g>
     <rect class="node-opt anim-n-riv" x="27" y="156" width="78" height="28" rx="7"/>
     <text class="sans node-txt node-txt-opt" x="66" y="170">Riverside</text>
-    <text class="mono" x="66" y="148" fill="#89b4fa" font-size="9" text-anchor="middle">START (0)</text>
+    <text class="mono" x="66" y="148" fill="#52d1a0" font-size="9" text-anchor="middle">START (0)</text>
 
     <rect class="node-opt anim-n-cor" x="150" y="94" width="68" height="28" rx="7"/>
     <text class="sans node-txt node-txt-opt" x="184" y="108">Corona</text>
@@ -232,7 +232,7 @@
 
     <rect class="node-opt anim-n-irv" x="364" y="156" width="60" height="28" rx="7"/>
     <text class="sans node-txt node-txt-opt" x="394" y="170">Irvine</text>
-    <text class="mono" x="394" y="195" fill="#a6e3a1" font-size="9" text-anchor="middle">GOAL (52)</text>
+    <text class="mono" x="394" y="195" fill="#6ee7b7" font-size="9" text-anchor="middle">GOAL (52)</text>
 
     <rect class="node-exp anim-n-sb" x="132" y="222" width="104" height="28" rx="7"/>
     <text class="sans node-txt" x="184" y="236">SanBernardino</text>
@@ -242,8 +242,8 @@
   </g>
 
   <!-- Disconnected Component Divider + Island -->
-  <line x1="440" y1="68" x2="440" y2="274" stroke="#45475a" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <text class="mono" x="491" y="83" fill="#6c7086" font-size="9" text-anchor="middle" letter-spacing="0.4">ISOLATED</text>
+  <line x1="440" y1="68" x2="440" y2="274" stroke="#2f3e45" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text class="mono" x="491" y="83" fill="#697e87" font-size="9" text-anchor="middle" letter-spacing="0.4">ISOLATED</text>
   <line class="edge-disc" x1="491" y1="147" x2="491" y2="199"/>
   <rect class="w-pill" x="478" y="164" width="26" height="17" rx="8.5"/>
   <text class="mono w-txt" x="491" y="172.5">10</text>
@@ -251,18 +251,18 @@
   <text class="sans node-txt node-txt-disc" x="491" y="134">SanDiego</text>
   <rect class="node-disc" x="452" y="199" width="78" height="26" rx="7"/>
   <text class="sans node-txt node-txt-disc" x="491" y="212">ChulaVista</text>
-  <text class="mono" x="491" y="242" fill="#6c7086" font-size="8.6" text-anchor="middle">unreachable</text>
+  <text class="mono" x="491" y="242" fill="#697e87" font-size="8.6" text-anchor="middle">unreachable</text>
 
   <!-- Optimal Result Strip inside Graph Panel -->
   <g class="anim-opt-note">
-    <rect x="27" y="261" width="398" height="21" rx="6" fill="#1a2d27" stroke="#a6e3a1" stroke-opacity="0.55" stroke-width="1"/>
-    <text class="mono" x="226" y="274.5" fill="#a6e3a1" font-size="10" font-weight="600" text-anchor="middle">Optimal: Riverside -&gt; Corona -&gt; Anaheim -&gt; Irvine (52 km)</text>
+    <rect x="27" y="261" width="398" height="21" rx="6" fill="#1a2d27" stroke="#6ee7b7" stroke-opacity="0.55" stroke-width="1"/>
+    <text class="mono" x="226" y="274.5" fill="#6ee7b7" font-size="10" font-weight="600" text-anchor="middle">Optimal: Riverside -&gt; Corona -&gt; Anaheim -&gt; Irvine (52 km)</text>
   </g>
 
   <!-- Right Min-Heap Panel -->
-  <rect x="556" y="54" width="294" height="236" rx="10" fill="#14141f" stroke="#313244" stroke-width="1"/>
-  <text class="mono" x="570" y="73" fill="#89b4fa" font-size="10.2" font-weight="700" letter-spacing="0.8">MIN-HEAP POP ORDER</text>
-  <text class="mono" x="836" y="73" fill="#6c7086" font-size="9.5" text-anchor="end">heapq</text>
+  <rect x="556" y="54" width="294" height="236" rx="10" fill="#0b1012" stroke="#212c31" stroke-width="1"/>
+  <text class="mono" x="570" y="73" fill="#52d1a0" font-size="10.2" font-weight="700" letter-spacing="0.8">MIN-HEAP POP ORDER</text>
+  <text class="mono" x="836" y="73" fill="#697e87" font-size="9.5" text-anchor="end">heapq</text>
 
   <!-- Step 1 -->
   <g>
@@ -303,14 +303,14 @@
 
   <!-- Footer Legend -->
   <g transform="translate(20, 309)">
-    <rect x="0" y="-7" width="12" height="4" rx="2" fill="#a6e3a1"/>
-    <text class="sans" x="17" y="-2" fill="#a6adc8" font-size="10.2">Optimal path (52 km)</text>
-    <rect x="134" y="-7" width="12" height="4" rx="2" fill="#89b4fa"/>
-    <text class="sans" x="151" y="-2" fill="#a6adc8" font-size="10.2">Popped / expanded</text>
-    <rect x="260" y="-7" width="12" height="4" rx="2" fill="#fab387"/>
-    <text class="sans" x="277" y="-2" fill="#a6adc8" font-size="10.2">Longer detour (68 km)</text>
-    <rect x="404" y="-7" width="12" height="4" rx="2" fill="#6c7086"/>
-    <text class="sans" x="421" y="-2" fill="#a6adc8" font-size="10.2">Disconnected island</text>
-    <text class="mono" x="824" y="-2" fill="#6c7086" font-size="9.6" text-anchor="end">heapq + itertools.count() | per-route cycle check</text>
+    <rect x="0" y="-7" width="12" height="4" rx="2" fill="#6ee7b7"/>
+    <text class="sans" x="17" y="-2" fill="#9bb0a8" font-size="10.2">Optimal path (52 km)</text>
+    <rect x="134" y="-7" width="12" height="4" rx="2" fill="#52d1a0"/>
+    <text class="sans" x="151" y="-2" fill="#9bb0a8" font-size="10.2">Popped / expanded</text>
+    <rect x="260" y="-7" width="12" height="4" rx="2" fill="#e08e55"/>
+    <text class="sans" x="277" y="-2" fill="#9bb0a8" font-size="10.2">Longer detour (68 km)</text>
+    <rect x="404" y="-7" width="12" height="4" rx="2" fill="#697e87"/>
+    <text class="sans" x="421" y="-2" fill="#9bb0a8" font-size="10.2">Disconnected island</text>
+    <text class="mono" x="824" y="-2" fill="#697e87" font-size="9.6" text-anchor="end">heapq + itertools.count() | per-route cycle check</text>
   </g>
 </svg>
